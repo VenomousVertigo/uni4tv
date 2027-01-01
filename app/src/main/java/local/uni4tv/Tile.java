@@ -2,8 +2,12 @@ package local.uni4tv;
 
 import android.content.Context;
 import android.graphics.Color;
+import android.util.Log;
 
 import java.io.ByteArrayOutputStream;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
@@ -14,7 +18,7 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-/** One button. The whole set comes from assets/channels.json. */
+/** One button. The whole set comes from a channels.json. */
 final class Tile {
     final String name;
     final int color;
@@ -43,14 +47,56 @@ final class Tile {
         }
     }
 
+    /** The newer of the list built into the app and the one the updater downloaded. */
     static Tile load(Context context) {
-        try (InputStream in = context.getAssets().open("channels.json")) {
+        try {
+            JSONObject json = read(context.getAssets().open("channels.json"));
+            File downloaded = downloaded(context);
+            if (downloaded.exists()) {
+                try {
+                    JSONObject newer = read(new FileInputStream(downloaded));
+                    if (newer.optInt("version") > json.optInt("version")) return checked(newer);
+                } catch (IOException | JSONException | IllegalArgumentException e) {
+                    Log.w("uni4tv", "Ignored the downloaded channel list", e);
+                }
+            }
+            return checked(json);
+        } catch (IOException | JSONException e) {
+            throw new IllegalStateException("channels.json is broken", e);
+        }
+    }
+
+    /** Stores a downloaded list, after checking that it can be shown. */
+    static void save(Context context, JSONObject json) throws IOException, JSONException {
+        checked(json);
+        File part = new File(context.getFilesDir(), "channels.part");
+        try (FileOutputStream out = new FileOutputStream(part)) {
+            out.write(json.toString().getBytes(StandardCharsets.UTF_8));
+        }
+        if (!part.renameTo(downloaded(context))) throw new IOException("Could not store the channel list");
+    }
+
+    private static Tile checked(JSONObject json) throws JSONException {
+        Tile home = new Tile(json);
+        if (home.tiles.isEmpty()) throw new JSONException("The channel list is empty");
+        for (Tile tile : home.tiles) {
+            if (tile.type.equals("group") && tile.tiles.isEmpty()) {
+                throw new JSONException(tile.name + " is an empty group");
+            }
+        }
+        return home;
+    }
+
+    private static File downloaded(Context context) {
+        return new File(context.getFilesDir(), "channels.json");
+    }
+
+    private static JSONObject read(InputStream stream) throws IOException, JSONException {
+        try (InputStream in = stream) {
             ByteArrayOutputStream out = new ByteArrayOutputStream();
             byte[] buffer = new byte[8192];
             for (int n; (n = in.read(buffer)) > 0; ) out.write(buffer, 0, n);
-            return new Tile(new JSONObject(new String(out.toByteArray(), StandardCharsets.UTF_8)));
-        } catch (IOException | JSONException e) {
-            throw new IllegalStateException("channels.json is broken", e);
+            return new JSONObject(new String(out.toByteArray(), StandardCharsets.UTF_8));
         }
     }
 }

@@ -17,8 +17,11 @@ for ($i = 0; $i -lt 30 -and -not $ready; $i++) {
     }
 }
 if ($ready) {
-    & $adb -s $device install -r $apk
+    # -i: the app counts as its own installer, so Android 12 and newer let it update without asking.
+    & $adb -s $device install -r -i local.uni4tv $apk
     $installed = $LASTEXITCODE -eq 0
+    # The "allow this app to install apps" switch, so the viewer never has to find it in Settings.
+    if ($installed) { & $adb -s $device shell appops set local.uni4tv REQUEST_INSTALL_PACKAGES allow }
     if ($installed) { & $adb -s $device shell am start -n local.uni4tv/.MainActivity }
 }
 & $adb disconnect $device | Out-Null

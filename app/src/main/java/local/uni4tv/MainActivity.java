@@ -12,6 +12,7 @@ import android.os.Bundle;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.GridLayout;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
@@ -24,13 +25,59 @@ public final class MainActivity extends Activity {
 
     private Tile home;
     private Tile shown;
+    private boolean openingPlayer;
+    private static boolean open;
+
+    /** True while the home screen is in front. */
+    static boolean isOpen() {
+        return open;
+    }
 
     @Override
     protected void onCreate(Bundle state) {
         super.onCreate(state);
         home = Tile.load(this);
         int group = state == null ? -1 : state.getInt("group", -1);
-        show(group < 0 ? home : home.tiles.get(group), 0);
+        show(group < 0 || group >= home.tiles.size() ? home : home.tiles.get(group), 0);
+    }
+
+    @Override
+    protected void onRestart() {
+        super.onRestart();
+        if (shown == home) { // a newer channel list may have arrived
+            int focused = focusedButton();
+            home = Tile.load(this);
+            show(home, Math.min(focused, home.tiles.size() - 1));
+        }
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        open = true;
+        openingPlayer = false;
+        Updater.check(this, () -> runOnUiThread(() -> {
+            // Where Android asks first, ask here, never over a video.
+            if (open && !Updater.isSilent(this) && Updater.mayAsk(this)) Updater.install(this);
+        }));
+    }
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+        open = false;
+    }
+
+    @Override
+    protected void onStop() {
+        super.onStop();
+        // A silent install closes the app, so do it once the viewer has left.
+        if (!openingPlayer && !isChangingConfigurations() && Updater.isSilent(this)) Updater.install(this);
+    }
+
+    private int focusedButton() {
+        View focused = getCurrentFocus();
+        return focused == null ? 0 : Math.max(0, ((ViewGroup) focused.getParent()).indexOfChild(focused));
     }
 
     @Override
@@ -121,6 +168,7 @@ public final class MainActivity extends Activity {
                 openApp(tile);
                 break;
             default:
+                openingPlayer = true;
                 startActivity(new Intent(this, PlayerActivity.class)
                         .putExtra("name", tile.name)
                         .putExtra("handle", tile.handle)

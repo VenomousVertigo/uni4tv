@@ -16,8 +16,13 @@ android {
         applicationId = "local.uni4tv"
         minSdk = 25 // Fire OS 6
         targetSdk = 36
-        versionCode = 1
-        versionName = "0.1.0"
+        // From gradle.properties; an update must have a higher number than the app it replaces.
+        versionCode = project.property("appVersion") as int
+        versionName = "0.$versionCode"
+        def updateUrl = project.property("updateUrl")
+        buildConfigField "String", "UPDATE_URL", "\"$updateUrl\""
+        // Only for trying updates from this PC; the real address is https.
+        manifestPlaceholders = [cleartext: updateUrl.startsWith("http:").toString()]
     }
 
     signingConfigs {
@@ -37,6 +42,8 @@ android {
             if (signingFile.exists()) signingConfig = signingConfigs.release
         }
     }
+
+    buildFeatures { buildConfig = true }
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17

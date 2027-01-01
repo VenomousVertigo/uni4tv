@@ -2,6 +2,9 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- The app updates itself (Updater). -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <uses-permission android:name="android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION" />
 
     <uses-feature android:name="android.software.leanback" android:required="false" />
     <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
@@ -24,7 +27,8 @@
         android:enableOnBackInvokedCallback="false"
         android:icon="@drawable/icon"
         android:label="@string/app_name"
-        android:theme="@style/Tv">
+        android:theme="@style/Tv"
+        android:usesCleartextTraffic="${cleartext}">
         <activity
             android:name=".MainActivity"
             android:exported="true"
@@ -41,5 +45,8 @@
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|uiMode|density"
             android:exported="false"
             android:screenOrientation="landscape" />
+        <receiver
+            android:name=".Updater"
+            android:exported="false" />
     </application>
 </manifest>
