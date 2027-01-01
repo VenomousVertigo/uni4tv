@@ -27,8 +27,12 @@ First install on a stick: `.\build.ps1`, then `.\install.ps1 <stick IP>`.
 
 YouTube changed something. Put the newest version of
 [NewPipeExtractor](https://github.com/TeamNewPipe/NewPipeExtractor/releases) in `app/build.gradle` and publish
-the app. Until then, the error screen offers the apps in `players` (channels.json) that are installed, best first:
-SmartTube, NewPipe, and the official app, with ads, last. Those apps are updated separately.
+the app. Until then, the error screen offers the first installed app in `players` (channels.json).
+
+The SmartTube tile opens SmartTube. If it is missing or closes within 12 seconds, the app installs the newest
+SmartTube from its GitHub releases (checksum and signer are checked), tries again, and only then opens the first
+installed app in `fallback`. It can't see videos failing inside SmartTube: for that, put another app in `packages`
+and publish with `-Channels`.
 
 ## Keep safe
 

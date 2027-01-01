@@ -95,7 +95,7 @@ public final class Updater extends BroadcastReceiver {
         Context app = context.getApplicationContext();
         new Thread(() -> {
             try {
-                commit(app, apk);
+                commit(app, apk, app.getPackageName());
             } catch (Exception e) {
                 Log.w(TAG, "Update install failed", e);
             }
@@ -146,7 +146,7 @@ public final class Updater extends BroadcastReceiver {
         return true;
     }
 
-    private static void download(String address, OutputStream out, int limit) throws IOException {
+    static void download(String address, OutputStream out, int limit) throws IOException {
         HttpURLConnection connection = (HttpURLConnection) new URL(address).openConnection();
         connection.setConnectTimeout(15_000);
         connection.setReadTimeout(30_000);
@@ -169,19 +169,23 @@ public final class Updater extends BroadcastReceiver {
         }
     }
 
-    private static String sha256(File file) throws Exception {
+    static String sha256(File file) throws Exception {
         MessageDigest digest = MessageDigest.getInstance("SHA-256");
         try (InputStream in = new DigestInputStream(new FileInputStream(file), digest)) {
             byte[] buffer = new byte[64 * 1024];
             while (in.read(buffer) > 0) ;
         }
+        return hex(digest.digest());
+    }
+
+    static String hex(byte[] bytes) {
         StringBuilder hex = new StringBuilder();
-        for (byte b : digest.digest()) hex.append(String.format("%02x", b));
+        for (byte b : bytes) hex.append(String.format("%02x", b));
         return hex.toString();
     }
 
     @SuppressLint("RequestInstallPackagesPolicy")
-    private static void commit(Context context, File apk) throws IOException {
+    static void commit(Context context, File apk, String packageName) throws IOException {
         PackageInstaller installer = context.getPackageManager().getPackageInstaller();
         for (PackageInstaller.SessionInfo old : installer.getMySessions()) {
             try {
@@ -192,7 +196,7 @@ public final class Updater extends BroadcastReceiver {
         }
         PackageInstaller.SessionParams params =
                 new PackageInstaller.SessionParams(PackageInstaller.SessionParams.MODE_FULL_INSTALL);
-        params.setAppPackageName(context.getPackageName());
+        params.setAppPackageName(packageName);
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
             params.setRequireUserAction(PackageInstaller.SessionParams.USER_ACTION_NOT_REQUIRED);
         }
@@ -207,8 +211,8 @@ public final class Updater extends BroadcastReceiver {
             int flags = PendingIntent.FLAG_UPDATE_CURRENT;
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) flags |= PendingIntent.FLAG_MUTABLE;
             PendingIntent result = PendingIntent.getBroadcast(
-                    context, id, new Intent(context, Updater.class), flags);
-            Log.i(TAG, "Installing update");
+                    context, id, new Intent(context, Updater.class).putExtra("package", packageName), flags);
+            Log.i(TAG, "Installing " + packageName);
             session.commit(result.getIntentSender());
         }
     }
@@ -218,15 +222,17 @@ public final class Updater extends BroadcastReceiver {
     @SuppressWarnings("deprecation")
     public void onReceive(Context context, Intent intent) {
         int status = intent.getIntExtra(PackageInstaller.EXTRA_STATUS, PackageInstaller.STATUS_FAILURE);
+        boolean self = context.getPackageName().equals(intent.getStringExtra("package"));
+        if (!self && status != PackageInstaller.STATUS_PENDING_USER_ACTION) PlayerApp.installDone = true;
         if (status == PackageInstaller.STATUS_SUCCESS) return;
         if (status == PackageInstaller.STATUS_PENDING_USER_ACTION) {
             // This version has to ask, so from now on only install while the home screen is open. Once the
             // viewer agrees, Android counts the app as its own installer and the next version need not ask.
-            prefs(context).edit().putInt("mustAskIn", BuildConfig.VERSION_CODE).apply();
+            if (self) prefs(context).edit().putInt("mustAskIn", BuildConfig.VERSION_CODE).apply();
             Intent confirm = intent.getParcelableExtra(Intent.EXTRA_INTENT);
             if (confirm != null && MainActivity.isOpen()) {
                 // Counted when asking: Android doesn't always report a prompt closed with Back.
-                prefs(context).edit().putLong("askedAt", System.currentTimeMillis()).apply();
+                if (self) prefs(context).edit().putLong("askedAt", System.currentTimeMillis()).apply();
                 context.startActivity(confirm.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
             }
             return;

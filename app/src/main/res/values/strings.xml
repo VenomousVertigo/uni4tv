@@ -9,4 +9,7 @@
     <string name="open_in">Abrir no %1$s</string>
     <string name="back">Voltar</string>
     <string name="no_app">Não foi possível abrir o aplicativo %1$s.</string>
+    <string name="checking_app">Verificando o %1$s…</string>
+    <string name="updating_app">Atualizando o %1$s… Se a TV perguntar, escolha INSTALAR.</string>
+    <string name="using_fallback">O %1$s não abriu. Usando outro aplicativo.</string>
 </resources>

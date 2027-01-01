@@ -6,6 +6,7 @@ import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.content.pm.ResolveInfo;
 import android.graphics.Typeface;
+import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
 import android.net.Uri;
 import android.os.Bundle;
@@ -26,6 +27,7 @@ public final class MainActivity extends Activity {
     private Tile home;
     private Tile shown;
     private boolean openingPlayer;
+    private final PlayerApp playerApp = new PlayerApp(this);
     private static boolean open;
 
     /** True while the home screen is in front. */
@@ -56,6 +58,7 @@ public final class MainActivity extends Activity {
         super.onResume();
         open = true;
         openingPlayer = false;
+        if (playerApp.onReturn()) return; // busy: no update prompt on top
         Updater.check(this, () -> runOnUiThread(() -> {
             // Where Android asks first, ask here, never over a video.
             if (open && !Updater.isSilent(this) && Updater.mayAsk(this)) Updater.install(this);
@@ -73,6 +76,12 @@ public final class MainActivity extends Activity {
         super.onStop();
         // A silent install closes the app, so do it once the viewer has left.
         if (!openingPlayer && !isChangingConfigurations() && Updater.isSilent(this)) Updater.install(this);
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        playerApp.stop();
     }
 
     private int focusedButton() {
@@ -156,7 +165,19 @@ public final class MainActivity extends Activity {
             view.animate().scaleX(focused ? 1.06f : 1f).scaleY(focused ? 1.06f : 1f).setDuration(120);
         });
         button.setOnClickListener(view -> open(tile));
+        if (!tile.fallback.isEmpty()) addIcon(button, tile);
         return button;
+    }
+
+    private void addIcon(TextView button, Tile tile) {
+        try {
+            Drawable icon = getPackageManager().getApplicationIcon(tile.packages.get(0));
+            icon.setBounds(0, 0, dp(64), dp(64));
+            button.setCompoundDrawables(null, icon, null, null);
+            button.setPadding(dp(12), dp(18), dp(12), dp(8));
+        } catch (PackageManager.NameNotFoundException e) {
+            // not installed: only the name
+        }
     }
 
     private void open(Tile tile) {
@@ -165,7 +186,8 @@ public final class MainActivity extends Activity {
                 show(tile, 0);
                 break;
             case "app":
-                openApp(tile);
+                if (tile.fallback.isEmpty()) openApp(tile);
+                else playerApp.open(tile);
                 break;
             default:
                 openingPlayer = true;

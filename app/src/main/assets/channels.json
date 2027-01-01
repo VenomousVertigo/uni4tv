@@ -38,14 +38,10 @@
         { "name": "TV Câmara", "color": "#AD1457", "type": "stream", "url": "https://stream3.camara.gov.br/tv1/manifest.m3u8" }
       ]
     },
-    { "name": "YouTube", "color": "#B71C1C", "type": "app", "packages": ["org.smarttube.stable"], "search": "SmartTube" },
     {
-      "name": "Outros players", "color": "#455A64", "type": "group",
-      "tiles": [
-        { "name": "NewPipe", "color": "#C62828", "type": "app", "packages": ["org.schabi.newpipe"] },
-        { "name": "PipePipe", "color": "#6A1B9A", "type": "app", "packages": ["InfinityLoop1309.NewPipeEnhanced"] },
-        { "name": "YouTube com anúncios", "color": "#455A64", "type": "app", "packages": ["com.amazon.firetv.youtube", "com.google.android.youtube.tv"], "search": "YouTube" }
-      ]
+      "name": "SmartTube", "color": "#37474F", "type": "app", "packages": ["org.smarttube.stable"],
+      "repo": "yuliskov/SmartTube", "signer": "109735aa24fe85e2e1623ebb3b1ecc4bf4263f4c6374e4411d646bfa2eda482a",
+      "fallback": ["org.schabi.newpipe", "InfinityLoop1309.NewPipeEnhanced", "com.amazon.firetv.youtube", "com.google.android.youtube.tv"]
     }
   ]
 }

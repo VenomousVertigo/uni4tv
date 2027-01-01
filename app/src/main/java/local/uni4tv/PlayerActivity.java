@@ -198,7 +198,7 @@ public final class PlayerActivity extends Activity implements Player.Listener {
         if (choices) retry.requestFocus();
     }
 
-    /** One button for each installed app that can show the channel, in the order of channels.json. */
+    /** A button for the first installed app in channels.json that can show the channel. */
     private void addOtherPlayers() {
         for (Tile other : Tile.load(this).players) {
             for (String app : other.packages) {
@@ -207,7 +207,7 @@ public final class PlayerActivity extends Activity implements Player.Listener {
                 Button button = button(R.string.open_in, view -> openIn(app, other.name));
                 button.setText(getString(R.string.open_in, other.name));
                 panel.addView(button, wrap());
-                break;
+                return;
             }
         }
     }

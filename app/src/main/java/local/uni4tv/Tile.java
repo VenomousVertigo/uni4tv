@@ -29,6 +29,11 @@ final class Tile {
     final String asin;
     final String search;
     final List<String> packages = new ArrayList<>();
+    /** Apps to open when this one doesn't start, best first (PlayerApp). */
+    final List<String> fallback = new ArrayList<>();
+    /** Where a new version of the app is published (owner/name on GitHub), and the SHA-256 of its signer. */
+    final String repo;
+    final String signer;
     final List<Tile> tiles = new ArrayList<>();
     /** Apps that can show a YouTube video when this app can't, best first. Only set on the whole list. */
     final List<Tile> players = new ArrayList<>();
@@ -43,6 +48,10 @@ final class Tile {
         search = json.optString("search", name);
         JSONArray apps = json.optJSONArray("packages");
         for (int i = 0; apps != null && i < apps.length(); i++) packages.add(apps.getString(i));
+        JSONArray backups = json.optJSONArray("fallback");
+        for (int i = 0; backups != null && i < backups.length(); i++) fallback.add(backups.getString(i));
+        repo = json.optString("repo");
+        signer = json.optString("signer");
         JSONArray children = json.optJSONArray("tiles");
         for (int i = 0; children != null && i < children.length(); i++) {
             tiles.add(new Tile(children.getJSONObject(i)));
