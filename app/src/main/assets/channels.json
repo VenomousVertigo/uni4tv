@@ -65,5 +65,21 @@
       "repo": "yuliskov/SmartTube", "signer": "109735aa24fe85e2e1623ebb3b1ecc4bf4263f4c6374e4411d646bfa2eda482a",
       "fallback": ["org.schabi.newpipe", "InfinityLoop1309.NewPipeEnhanced", "com.amazon.firetv.youtube", "com.google.android.youtube.tv"]
     }
+  ],
+  "tiles7": [
+    {
+      "name": "Espelhar celular", "color": "#0277BD", "type": "group",
+      "tiles": [
+        {
+          "name": "iPhone (AirPlay)", "color": "#37474F", "type": "app", "packages": ["io.github.jqssun.airplay"],
+          "repo": "jqssun/android-airplay-server", "signer": "64ca1fa39ddf9e0e89c57d73fb681d2a5b35ae20f071771e2eb401b5032ef1a9",
+          "help": "1. Escolha ABRIR. Na primeira vez, se a TV perguntar, escolha INSTALAR.\n\n2. No iPhone, no mesmo Wi-Fi da TV, abra a Central de Controle e toque em Espelhamento de Tela.\n\n3. Escolha o nome que aparece na TV, embaixo à esquerda.\n\nNetflix e outros vídeos protegidos não aparecem."
+        },
+        {
+          "name": "Android", "color": "#2E7D32", "type": "help",
+          "help": "1. No controle da TV, segure o botão Início (a casinha) e escolha Espelhamento.\n\n2. No celular, no mesmo Wi-Fi da TV, abra Smart View (Samsung) ou Transmitir tela e escolha esta TV.\n\n3. Para parar, aperte qualquer botão do controle da TV.\n\nSe não achar Espelhamento: Configurações, Tela e sons, Ativar espelhamento de tela."
+        }
+      ]
+    }
   ]
 }

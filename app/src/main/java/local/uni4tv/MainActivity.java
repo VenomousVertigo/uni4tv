@@ -1,6 +1,7 @@
 package local.uni4tv;
 
 import android.app.Activity;
+import android.app.AlertDialog;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.content.pm.PackageManager;
@@ -164,8 +165,8 @@ public final class MainActivity extends Activity {
             view.setAlpha(focused ? 1f : 0.75f);
             view.animate().scaleX(focused ? 1.06f : 1f).scaleY(focused ? 1.06f : 1f).setDuration(120);
         });
-        button.setOnClickListener(view -> open(tile));
-        if (!tile.fallback.isEmpty()) addIcon(button, tile);
+        button.setOnClickListener(view -> press(tile));
+        if (!tile.repo.isEmpty()) addIcon(button, tile);
         return button;
     }
 
@@ -180,13 +181,32 @@ public final class MainActivity extends Activity {
         }
     }
 
+    private void press(Tile tile) {
+        if (tile.help.isEmpty()) {
+            open(tile);
+            return;
+        }
+        boolean app = tile.type.equals("app");
+        AlertDialog.Builder steps = new AlertDialog.Builder(this)
+                .setTitle(tile.name)
+                .setMessage(tile.help)
+                .setPositiveButton(app ? R.string.open : R.string.understood, (view, which) -> {
+                    if (app) open(tile);
+                });
+        if (app) steps.setNegativeButton(R.string.back, null);
+        AlertDialog dialog = steps.show();
+        TextView text = dialog.findViewById(android.R.id.message);
+        text.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 21); // readable from the sofa
+        dialog.getButton(AlertDialog.BUTTON_POSITIVE).requestFocus();
+    }
+
     private void open(Tile tile) {
         switch (tile.type) {
             case "group":
                 show(tile, 0);
                 break;
             case "app":
-                if (tile.fallback.isEmpty()) openApp(tile);
+                if (tile.repo.isEmpty()) openApp(tile);
                 else playerApp.open(tile);
                 break;
             default:

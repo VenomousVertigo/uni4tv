@@ -25,8 +25,9 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 
 /**
- * Opens the main YouTube app. When it is missing or closes right after starting, installs its newest
- * version and tries once more, and only then opens one of the fallback apps.
+ * Opens an app that is published on GitHub, and installs it when it is missing. An app with fallbacks
+ * (SmartTube) is also updated when it closes right after starting, and if that doesn't help, one of the
+ * fallbacks opens.
  *
  * Another app can't be watched from here, so "closes right after starting" means that the home screen
  * is back within a few seconds.
@@ -70,7 +71,7 @@ final class PlayerApp {
         if (openedAt == 0) return false;
         boolean tooSoon = SystemClock.elapsedRealtime() - openedAt < TOO_SOON_MS;
         openedAt = 0;
-        if (!tooSoon) return false;
+        if (!tooSoon || tile.fallback.isEmpty()) return false;
         Log.w(TAG, tile.name + " closed right after starting");
         if (repaired) openFallback();
         else repair();
@@ -171,6 +172,9 @@ final class PlayerApp {
             for (int i = 0; file == null && i < files.length(); i++) {
                 if (files.getJSONObject(i).getString("name").endsWith("_" + abi + ".apk")) file = files.getJSONObject(i);
             }
+        }
+        for (int i = 0; file == null && i < files.length(); i++) { // one file for every device
+            if (files.getJSONObject(i).getString("name").equals("app-release.apk")) file = files.getJSONObject(i);
         }
         if (file == null) throw new IOException("No file for this device");
 

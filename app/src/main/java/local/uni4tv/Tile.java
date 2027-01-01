@@ -22,8 +22,10 @@ import org.json.JSONObject;
 final class Tile {
     final String name;
     final int color;
-    /** app, youtube, stream or group. */
+    /** app, youtube, stream, group or help. */
     final String type;
+    /** Steps shown before the app opens, or on their own for the type help. */
+    final String help;
     final String handle;
     final String url;
     final String asin;
@@ -42,6 +44,7 @@ final class Tile {
         name = json.has("name") ? json.getString("name") : json.getString("title");
         color = Color.parseColor(json.optString("color", "#455A64"));
         type = json.optString("type", "group");
+        help = json.optString("help");
         handle = json.optString("handle");
         url = json.optString("url");
         asin = json.optString("asin");
@@ -55,6 +58,11 @@ final class Tile {
         JSONArray children = json.optJSONArray("tiles");
         for (int i = 0; children != null && i < children.length(); i++) {
             tiles.add(new Tile(children.getJSONObject(i)));
+        }
+        // Buttons that TV Aberta 0.6 and older can't open. Those versions don't read this name.
+        JSONArray newer = json.optJSONArray("tiles7");
+        for (int i = 0; newer != null && i < newer.length(); i++) {
+            tiles.add(new Tile(newer.getJSONObject(i)));
         }
         JSONArray others = json.optJSONArray("players");
         for (int i = 0; others != null && i < others.length(); i++) {

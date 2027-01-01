@@ -18,7 +18,9 @@ The app checks the newest GitHub release when its home screen opens, at most onc
 - App: `.\publish.ps1 "What changed"`. Android 12 and newer install it once the viewer leaves the app. Older
   sticks show a prompt, at most once a day, and the viewer chooses Install.
 
-Tile types: `app` (`packages`, `asin`, `search`), `youtube` (`handle`), `stream` (`url`), `group` (`tiles`).
+Tile types: `app` (`packages`, `asin`, `search`), `youtube` (`handle`), `stream` (`url`), `group` (`tiles`),
+`help` (`help`: steps to show). An `app` with `repo` and `signer` is installed from that GitHub repo when missing.
+Put buttons that need version 0.7 in `tiles7`, which older versions ignore.
 
 First install on a stick: `.\build.ps1`, then `.\install.ps1 <stick IP>`.
 
@@ -32,6 +34,13 @@ The SmartTube tile opens SmartTube. If it is missing or closes within 12 seconds
 SmartTube from its GitHub releases (checksum and signer are checked), tries again, and only then opens the first
 installed app in `fallback`. It can't see videos failing inside SmartTube: for that, put another app in `packages`
 and publish with `-Channels`.
+
+## Phone mirroring
+
+Espelhar celular has two buttons. iPhone installs and opens
+[AirPlay Server](https://github.com/jqssun/android-airplay-server). Android shows how to use the mirroring built
+into the stick (Miracast), because Amazon documents no way for an app to open it. AirPlay Server is not updated
+after it is installed.
 
 ## Keep safe
 
