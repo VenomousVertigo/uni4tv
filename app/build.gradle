@@ -1,0 +1,65 @@
+plugins {
+    id "com.android.application"
+}
+
+// The signing key stays on this PC. Without the same key, the app on the TV cannot be updated.
+def signing = new Properties()
+def signingFile = rootProject.file("keys/signing.properties")
+if (signingFile.exists()) signingFile.withInputStream { signing.load(it) }
+
+android {
+    namespace = "local.uni4tv"
+    compileSdk = 36
+    buildToolsVersion = "36.1.0"
+
+    defaultConfig {
+        applicationId = "local.uni4tv"
+        minSdk = 25 // Fire OS 6
+        targetSdk = 36
+        versionCode = 1
+        versionName = "0.1.0"
+    }
+
+    signingConfigs {
+        release {
+            if (signingFile.exists()) {
+                storeFile = rootProject.file("keys/uni4tv.jks")
+                storePassword = signing.password
+                keyAlias = "uni4tv"
+                keyPassword = signing.password
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled = false
+            if (signingFile.exists()) signingConfig = signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+        coreLibraryDesugaringEnabled = true // needed by NewPipeExtractor below Android 13
+    }
+}
+
+dependencies {
+    coreLibraryDesugaring "com.android.tools:desugar_jdk_libs_nio:2.1.5"
+    implementation "com.github.teamnewpipe:NewPipeExtractor:v0.27.3"
+    implementation "androidx.media3:media3-exoplayer:1.11.2"
+    implementation "androidx.media3:media3-exoplayer-hls:1.11.2"
+    implementation "androidx.media3:media3-ui:1.11.2"
+    testImplementation "junit:junit:4.13.2"
+}
+
+// Live YouTube checks need the internet, so they only run when asked: -Plive
+tasks.withType(Test).configureEach {
+    systemProperty "live", project.hasProperty("live") ? "true" : "false"
+    testLogging {
+        events "passed", "failed", "skipped"
+        showStandardStreams = true
+        exceptionFormat = "full"
+    }
+}

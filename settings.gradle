@@ -1,0 +1,21 @@
+pluginManagement {
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        google()
+        mavenCentral()
+        // Only NewPipe's libraries may come from JitPack.
+        maven {
+            url = "https://jitpack.io"
+            content { includeGroupByRegex "com\\.github\\.(?i)teamnewpipe.*" }
+        }
+    }
+}
+rootProject.name = "uni4tv"
+include ":app"
