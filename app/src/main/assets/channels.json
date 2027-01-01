@@ -7,7 +7,6 @@
     { "name": "YouTube com anúncios", "packages": ["com.amazon.firetv.youtube", "com.google.android.youtube.tv"] }
   ],
   "tiles": [
-    { "name": "Globo", "color": "#1565C0", "type": "app", "packages": ["com.globo.globotv"], "asin": "B0B9T8W95J", "search": "Globoplay" },
     { "name": "SBT", "color": "#2E7D32", "type": "youtube", "handle": "@sbt" },
     {
       "name": "Futebol", "color": "#C62828", "type": "group",
@@ -16,9 +15,7 @@
         { "name": "CazéTV", "color": "#AD1457", "type": "youtube", "handle": "@CazeTV" },
         { "name": "CBF TV", "color": "#00695C", "type": "youtube", "handle": "@CBFTV" },
         { "name": "TNT Sports", "color": "#6A1B9A", "type": "youtube", "handle": "@TNTSportsBR" },
-        { "name": "ESPN", "color": "#B71C1C", "type": "youtube", "handle": "@ESPNBrasil" },
-        { "name": "Globo", "color": "#1565C0", "type": "app", "packages": ["com.globo.globotv"], "asin": "B0B9T8W95J", "search": "Globoplay" },
-        { "name": "Record", "color": "#283593", "type": "app", "packages": ["com.mobilus.recordplay"], "asin": "B0CG4Y3J79", "search": "RecordPlus" }
+        { "name": "ESPN", "color": "#B71C1C", "type": "youtube", "handle": "@ESPNBrasil" }
       ]
     },
     {
@@ -32,8 +29,6 @@
     {
       "name": "Mais canais", "color": "#455A64", "type": "group",
       "tiles": [
-        { "name": "Record", "color": "#283593", "type": "app", "packages": ["com.mobilus.recordplay"], "asin": "B0CG4Y3J79", "search": "RecordPlus" },
-        { "name": "Band", "color": "#00695C", "type": "app", "packages": ["br.com.band.guiatv"], "search": "Bandplay" },
         { "name": "TV Brasil", "color": "#2E7D32", "type": "stream", "url": "https://tvbrasil-stream.ebc.com.br/index.m3u8" },
         { "name": "TV Câmara", "color": "#AD1457", "type": "stream", "url": "https://stream3.camara.gov.br/tv1/manifest.m3u8" }
       ]

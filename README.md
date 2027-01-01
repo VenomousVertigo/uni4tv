@@ -3,7 +3,6 @@
 A Fire TV home screen with big buttons for free, official Brazilian and European channels.
 It needs a stick that runs Android (Fire OS 6 or newer), not Vega OS.
 
-- Globo, Record and Band open the broadcaster's own app, or its store page if it isn't installed.
 - YouTube channels play inside the app through NewPipeExtractor.
 - TV Brasil and TV Câmara play from the broadcaster's own stream.
 
