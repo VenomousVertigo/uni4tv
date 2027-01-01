@@ -30,6 +30,8 @@ final class Tile {
     final String search;
     final List<String> packages = new ArrayList<>();
     final List<Tile> tiles = new ArrayList<>();
+    /** Apps that can show a YouTube video when this app can't, best first. Only set on the whole list. */
+    final List<Tile> players = new ArrayList<>();
 
     private Tile(JSONObject json) throws JSONException {
         name = json.has("name") ? json.getString("name") : json.getString("title");
@@ -44,6 +46,10 @@ final class Tile {
         JSONArray children = json.optJSONArray("tiles");
         for (int i = 0; children != null && i < children.length(); i++) {
             tiles.add(new Tile(children.getJSONObject(i)));
+        }
+        JSONArray others = json.optJSONArray("players");
+        for (int i = 0; others != null && i < others.length(); i++) {
+            players.add(new Tile(others.getJSONObject(i)));
         }
     }
 

@@ -6,7 +6,7 @@
     <string name="wrong_country">%1$s não está disponível neste país.</string>
     <string name="failed">Não foi possível abrir %1$s.</string>
     <string name="retry">Tentar de novo</string>
-    <string name="open_youtube">Abrir no YouTube</string>
+    <string name="open_in">Abrir no %1$s</string>
     <string name="back">Voltar</string>
     <string name="no_app">Não foi possível abrir o aplicativo %1$s.</string>
 </resources>

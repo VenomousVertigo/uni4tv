@@ -48,7 +48,6 @@ public final class PlayerActivity extends Activity implements Player.Listener {
     private LinearLayout panel;
     private TextView message;
     private Button retry;
-    private Button youtube;
     private int retries;
     /** Goes up on every start and stop, so a late answer for an earlier attempt is dropped. */
     private int attempt;
@@ -75,13 +74,12 @@ public final class PlayerActivity extends Activity implements Player.Listener {
             retries = 0;
             load();
         });
-        youtube = button(R.string.open_youtube, view -> openYouTube());
         panel = new LinearLayout(this);
         panel.setOrientation(LinearLayout.VERTICAL);
         panel.setGravity(Gravity.CENTER);
         panel.addView(message);
         panel.addView(retry, wrap());
-        if (!handle.isEmpty()) panel.addView(youtube, wrap());
+        if (!handle.isEmpty()) addOtherPlayers();
         panel.addView(button(R.string.back, view -> finish()), wrap());
 
         FrameLayout root = new FrameLayout(this);
@@ -200,17 +198,27 @@ public final class PlayerActivity extends Activity implements Player.Listener {
         if (choices) retry.requestFocus();
     }
 
-    private void openYouTube() {
-        String address = watchUrl != null ? watchUrl : "https://www.youtube.com/" + handle;
-        for (String app : new String[] {"com.amazon.firetv.youtube", "com.google.android.youtube.tv", null}) {
-            try {
-                startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(address)).setPackage(app));
-                return;
-            } catch (ActivityNotFoundException | SecurityException e) {
-                // try the next one
+    /** One button for each installed app that can show the channel, in the order of channels.json. */
+    private void addOtherPlayers() {
+        for (Tile other : Tile.load(this).players) {
+            for (String app : other.packages) {
+                if (getPackageManager().getLaunchIntentForPackage(app) == null
+                        && getPackageManager().getLeanbackLaunchIntentForPackage(app) == null) continue;
+                Button button = button(R.string.open_in, view -> openIn(app, other.name));
+                button.setText(getString(R.string.open_in, other.name));
+                panel.addView(button, wrap());
+                break;
             }
         }
-        showMessage(getString(R.string.no_app, "YouTube"), true);
+    }
+
+    private void openIn(String app, String title) {
+        String address = watchUrl != null ? watchUrl : "https://www.youtube.com/" + handle;
+        try {
+            startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(address)).setPackage(app));
+        } catch (ActivityNotFoundException | SecurityException e) {
+            showMessage(getString(R.string.no_app, title), true);
+        }
     }
 
     private void release() {
@@ -233,7 +241,7 @@ public final class PlayerActivity extends Activity implements Player.Listener {
         float density = getResources().getDisplayMetrics().density;
         LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
                 Math.round(360 * density), LinearLayout.LayoutParams.WRAP_CONTENT);
-        params.topMargin = Math.round(16 * density);
+        params.topMargin = Math.round(8 * density);
         return params;
     }
 }

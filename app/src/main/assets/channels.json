@@ -1,6 +1,12 @@
 {
   "version": 3,
   "title": "TV Aberta",
+  "players": [
+    { "name": "SmartTube", "packages": ["org.smarttube.stable"] },
+    { "name": "NewPipe", "packages": ["org.schabi.newpipe"] },
+    { "name": "PipePipe", "packages": ["InfinityLoop1309.NewPipeEnhanced"] },
+    { "name": "YouTube com anúncios", "packages": ["com.amazon.firetv.youtube", "com.google.android.youtube.tv"] }
+  ],
   "tiles": [
     { "name": "Globo", "color": "#1565C0", "type": "app", "packages": ["com.globo.globotv"], "asin": "B0B9T8W95J", "search": "Globoplay" },
     { "name": "SBT", "color": "#2E7D32", "type": "youtube", "handle": "@sbt" },
@@ -33,6 +39,14 @@
         { "name": "TV Câmara", "color": "#AD1457", "type": "stream", "url": "https://stream3.camara.gov.br/tv1/manifest.m3u8" }
       ]
     },
-    { "name": "YouTube", "color": "#B71C1C", "type": "app", "packages": ["org.schabi.newpipe"], "search": "NewPipe" }
+    {
+      "name": "YouTube", "color": "#B71C1C", "type": "group",
+      "tiles": [
+        { "name": "SmartTube", "color": "#1565C0", "type": "app", "packages": ["org.smarttube.stable"] },
+        { "name": "NewPipe", "color": "#C62828", "type": "app", "packages": ["org.schabi.newpipe"] },
+        { "name": "PipePipe", "color": "#6A1B9A", "type": "app", "packages": ["InfinityLoop1309.NewPipeEnhanced"] },
+        { "name": "YouTube com anúncios", "color": "#455A64", "type": "app", "packages": ["com.amazon.firetv.youtube", "com.google.android.youtube.tv"], "search": "YouTube" }
+      ]
+    }
   ]
 }
