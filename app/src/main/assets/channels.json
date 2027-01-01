@@ -1,5 +1,5 @@
 {
-  "version": 3,
+  "version": 4,
   "title": "TV Aberta",
   "players": [
     { "name": "SmartTube", "packages": ["org.smarttube.stable"] },
