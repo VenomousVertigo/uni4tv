@@ -1,5 +1,5 @@
 {
-  "version": 7,
+  "version": 8,
   "title": "TV Aberta",
   "players": [
     { "name": "SmartTube", "packages": ["org.smarttube.stable"] },
@@ -15,7 +15,8 @@
         { "name": "CazéTV", "color": "#AD1457", "type": "youtube", "handle": "@CazeTV" },
         { "name": "CBF TV", "color": "#00695C", "type": "youtube", "handle": "@CBFTV" },
         { "name": "TNT Sports", "color": "#6A1B9A", "type": "youtube", "handle": "@TNTSportsBR" },
-        { "name": "ESPN", "color": "#B71C1C", "type": "youtube", "handle": "@ESPNBrasil" }
+        { "name": "ESPN", "color": "#B71C1C", "type": "youtube", "handle": "@ESPNBrasil" },
+        { "name": "Band Esporte", "color": "#00695C", "type": "youtube", "handle": "@esportenaband" }
       ]
     },
     {
@@ -29,6 +30,8 @@
     {
       "name": "Mais canais", "color": "#455A64", "type": "group",
       "tiles": [
+        { "name": "Record News", "color": "#283593", "type": "youtube", "handle": "@recordnews" },
+        { "name": "Band Jornalismo", "color": "#00695C", "type": "youtube", "handle": "@bandjornalismo" },
         { "name": "TV Brasil", "color": "#2E7D32", "type": "stream", "url": "https://tvbrasil-stream.ebc.com.br/index.m3u8" },
         { "name": "TV Câmara", "color": "#AD1457", "type": "stream", "url": "https://stream3.camara.gov.br/tv1/manifest.m3u8" }
       ]
