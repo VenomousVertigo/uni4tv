@@ -172,9 +172,9 @@ public final class MainActivity extends Activity {
     private void addIcon(TextView button, Tile tile) {
         try {
             Drawable icon = getPackageManager().getApplicationIcon(tile.packages.get(0));
-            icon.setBounds(0, 0, dp(64), dp(64));
+            icon.setBounds(0, 0, dp(48), dp(48));
             button.setCompoundDrawables(null, icon, null, null);
-            button.setPadding(dp(12), dp(18), dp(12), dp(8));
+            button.setPadding(dp(12), dp(12), dp(12), dp(8));
         } catch (PackageManager.NameNotFoundException e) {
             // not installed: only the name
         }
@@ -200,6 +200,11 @@ public final class MainActivity extends Activity {
 
     /** Opens the official app, or its page in the store when it isn't installed. */
     private void openApp(Tile tile) {
+        if (!tile.url.isEmpty()) { // a page, such as a playlist, for the first of these apps that is installed
+            for (String app : tile.packages) {
+                if (start(new Intent(Intent.ACTION_VIEW, Uri.parse(tile.url)).setPackage(app))) return;
+            }
+        }
         Intent app = installedApp(tile);
         if (app != null && start(app)) return;
         String store = tile.asin.isEmpty()

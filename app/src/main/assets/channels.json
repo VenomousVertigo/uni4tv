@@ -13,10 +13,22 @@
       "tiles": [
         { "name": "GE TV", "color": "#2E7D32", "type": "youtube", "handle": "@getv" },
         { "name": "CazéTV", "color": "#AD1457", "type": "youtube", "handle": "@CazeTV" },
+        { "name": "Canal GOAT", "color": "#F57F17", "type": "youtube", "handle": "@canalgoatbr" },
         { "name": "CBF TV", "color": "#00695C", "type": "youtube", "handle": "@CBFTV" },
+        { "name": "Paulistão", "color": "#37474F", "type": "youtube", "handle": "@paulistao" },
         { "name": "TNT Sports", "color": "#6A1B9A", "type": "youtube", "handle": "@TNTSportsBR" },
         { "name": "ESPN", "color": "#B71C1C", "type": "youtube", "handle": "@ESPNBrasil" },
         { "name": "Band Esporte", "color": "#00695C", "type": "youtube", "handle": "@esportenaband" }
+      ]
+    },
+    {
+      "name": "Notícias do Brasil", "color": "#00695C", "type": "group",
+      "tiles": [
+        { "name": "SBT News", "color": "#2E7D32", "type": "youtube", "handle": "@sbtnews" },
+        { "name": "CNN Brasil", "color": "#B71C1C", "type": "youtube", "handle": "@CNNbrasil" },
+        { "name": "Jovem Pan News", "color": "#AD1457", "type": "youtube", "handle": "@jovempannews" },
+        { "name": "Record News", "color": "#283593", "type": "youtube", "handle": "@recordnews" },
+        { "name": "Band Jornalismo", "color": "#00695C", "type": "youtube", "handle": "@bandjornalismo" }
       ]
     },
     {
@@ -24,16 +36,28 @@
       "tiles": [
         { "name": "Euronews", "color": "#0277BD", "type": "youtube", "handle": "@euronewspt" },
         { "name": "RTP Notícias", "color": "#C62828", "type": "youtube", "handle": "@RTPNoticias" },
-        { "name": "União Europeia", "color": "#283593", "type": "youtube", "handle": "@EuropeanCommission" }
+        { "name": "União Europeia", "color": "#283593", "type": "youtube", "handle": "@EuropeanCommission" },
+        { "name": "DW Español", "color": "#01579B", "type": "youtube", "handle": "@dwespanol" },
+        { "name": "France 24 Español", "color": "#00838F", "type": "youtube", "handle": "@FRANCE24_es" },
+        { "name": "Sky News", "color": "#B71C1C", "type": "youtube", "handle": "@skynews" }
       ]
     },
     {
       "name": "Mais canais", "color": "#455A64", "type": "group",
       "tiles": [
-        { "name": "Record News", "color": "#283593", "type": "youtube", "handle": "@recordnews" },
-        { "name": "Band Jornalismo", "color": "#00695C", "type": "youtube", "handle": "@bandjornalismo" },
         { "name": "TV Brasil", "color": "#2E7D32", "type": "stream", "url": "https://tvbrasil-stream.ebc.com.br/index.m3u8" },
-        { "name": "TV Câmara", "color": "#AD1457", "type": "stream", "url": "https://stream3.camara.gov.br/tv1/manifest.m3u8" }
+        { "name": "TV Câmara", "color": "#AD1457", "type": "stream", "url": "https://stream3.camara.gov.br/tv1/manifest.m3u8" },
+        { "name": "Canal Gov", "color": "#1565C0", "type": "stream", "url": "https://canalgov-stream.ebc.com.br/index.m3u8" },
+        { "name": "TV Aparecida", "color": "#283593", "type": "youtube", "handle": "@tvaparecida" },
+        { "name": "NASA", "color": "#37474F", "type": "youtube", "handle": "@NASA" }
+      ]
+    },
+    {
+      "name": "Música", "color": "#6A1B9A", "type": "group",
+      "tiles": [
+        { "name": "Studio 54", "color": "#AD1457", "type": "app", "packages": ["org.smarttube.stable", "org.schabi.newpipe"], "url": "https://www.youtube.com/watch?v=khOFB1Erzdg&list=RDCLAK5uy_nAR_vTp_K7_tyIqiciv7GURwr6bgSBj8I" },
+        { "name": "Bee Gees", "color": "#F57F17", "type": "app", "packages": ["org.smarttube.stable", "org.schabi.newpipe"], "url": "https://www.youtube.com/watch?v=I_izvAbhExY&list=PLAE4D16F60B95E85A" },
+        { "name": "Lofi Girl", "color": "#4527A0", "type": "youtube", "handle": "@lofigirl" }
       ]
     },
     {
