@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 3,
   "title": "TV Aberta",
   "tiles": [
     { "name": "Globo", "color": "#1565C0", "type": "app", "packages": ["com.globo.globotv"], "asin": "B0B9T8W95J", "search": "Globoplay" },
@@ -32,6 +32,7 @@
         { "name": "TV Brasil", "color": "#2E7D32", "type": "stream", "url": "https://tvbrasil-stream.ebc.com.br/index.m3u8" },
         { "name": "TV Câmara", "color": "#AD1457", "type": "stream", "url": "https://stream3.camara.gov.br/tv1/manifest.m3u8" }
       ]
-    }
+    },
+    { "name": "YouTube", "color": "#B71C1C", "type": "app", "packages": ["org.schabi.newpipe"], "search": "NewPipe" }
   ]
 }
